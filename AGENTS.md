@@ -6,3 +6,5 @@
 - Never commit secrets, databases, local installed gems, or failing work. Use meaningful commits with relevant tests; no artificial splitting or contribution quotas.
 - Do not enable GitHub Actions without workflow-upload permissions. No paid APIs or hosting changes.
 - Follow BACKLOG.md. Projects can span multiple days.
+
+- Preserve Study Room's academic notebook visual direction: navigation rail, serif typography, paper surfaces, compact statistics, and weekly deadline strip. Do not reuse the job tracker dashboard template.

@@ -47,3 +47,7 @@ The trial suite passes 12 tests with 59 assertions, including assignment workflo
 Rails eager loading and asset compilation are also checked. This is source code for a local trial, not a public hosted service. Authentication, account isolation, assignment editing/deletion, study targets, and export remain future work in BACKLOG.md. There is no external API, mail delivery, or paid service dependency.
 
 Run `bin/rails assets:clobber` after manually precompiling assets before returning to development CSS edits. SQLite databases, credentials keys, and local installed dependencies are excluded from Git. The Docker scaffold is not a verified deployment configuration.
+
+## Visual direction
+
+Study Room uses a notebook-inspired workspace: an ink-colored navigation rail, serif headings, paper surfaces, a seven-day deadline overview, and a dedicated focus log. The compact statistics row and coursework list keep the app distinct from the job application tracker's dashboard.

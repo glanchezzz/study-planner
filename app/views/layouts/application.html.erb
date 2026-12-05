@@ -1,13 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Study Planner · Room to learn</title>
+  <title>Study Room · Weekly desk</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <%= csrf_meta_tags %><%= csp_meta_tag %><%= stylesheet_link_tag "application" %>
 </head>
 <body>
-  <header><nav><%= link_to "study room.", root_path, class: "brand" %><span>One focused step at a time.</span><small>Local workspace</small></nav></header>
-  <main><% flash.each do |type, message| %><div class="flash <%= type %>" role="<%= type == 'alert' ? 'alert' : 'status' %>"><%= message %></div><% end %><%= yield %></main>
-  <footer>Your plans, at your pace. <span>Built with Ruby on Rails.</span></footer>
+  <div class="app-shell">
+    <aside class="app-rail" aria-label="Workspace navigation">
+      <%= link_to root_path, class: "brand" do %><span class="brand-symbol" aria-hidden="true">sr</span><span>study<br> room</span><% end %>
+      <p class="rail-caption">YOUR PERSONAL SYLLABUS</p>
+      <nav class="rail-nav">
+        <%= link_to "Weekly desk", root_path, class: "nav-current" %>
+        <%= link_to "Assignments", root_path(anchor: "assignments") %>
+        <%= link_to "Study log", root_path(anchor: "study-log") %>
+        <%= link_to "Plan something", root_path(anchor: "plan-assignment") %>
+      </nav>
+      <div class="rail-subjects"><p class="rail-caption">ON YOUR SYLLABUS</p>
+        <% (@subjects || []).each do |subject| %><div><span aria-hidden="true">—</span><%= subject.name %></div><% end %>
+        <% if @subjects.blank? %><p class="rail-empty">Your subjects will live here.</p><% end %>
+      </div>
+      <div class="rail-bottom"><span class="local-indicator">LOCAL NOTEBOOK</span><p>Room to think.<br>Space to make progress.</p></div>
+    </aside>
+    <div class="page-shell">
+      <header class="workspace-bar"><span>Workspace <span aria-hidden="true">/</span> <strong>Weekly desk</strong></span><time datetime="<%= Date.current.iso8601 %>"><%= Date.current.strftime("%A, %B %-d") %></time></header>
+      <main>
+        <% flash.each do |type, message| %><div class="flash <%= type %>" role="<%= type == 'alert' ? 'alert' : 'status' %>"><%= message %></div><% end %>
+        <%= yield %>
+      </main>
+      <footer><span>STUDY ROOM <span aria-hidden="true">/</span> A work in progress, just like learning.</span><span>Stored on this device.</span></footer>
+    </div>
+  </div>
 </body>
 </html>

@@ -1,5 +1,6 @@
-<section class="panel form-panel study-log">
-  <h2>Log a study session</h2>
+<section class="panel form-panel study-log" id="study-log">
+  <p class="eyebrow">THE FOCUS LOG</p>
+  <h2>Time well spent.</h2><p class="muted log-intro">Record a session. Watch the small efforts add up.</p>
   <% if @subjects.any? %>
     <%= form_with model: @study_session do |f| %>
       <%= f.label :subject_id, "Subject" %><%= f.collection_select :subject_id, @subjects, :id, :name %>

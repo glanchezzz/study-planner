@@ -10,6 +10,7 @@ module DashboardWorkspace
     @subjects = Subject.order(:name)
     @study_sessions = StudySession.includes(:subject).order(studied_on: :desc, id: :desc).limit(5)
     @week_minutes = StudySession.this_week.sum(:minutes)
+    @week_deadlines = Assignment.pending.where(due_on: Date.current.beginning_of_week..Date.current.end_of_week).group(:due_on).count
     @filter = %w[all pending completed overdue week].include?(params[:filter]) ? params[:filter] : "pending"
     @assignments = Assignment.includes(:subject).order(:due_on, :id)
     @assignments = case @filter
