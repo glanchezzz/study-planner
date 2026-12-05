@@ -1,6 +1,9 @@
 class DashboardController < ApplicationController
   def index
     @subjects = Subject.order(:name)
+    @study_session = StudySession.new(studied_on: Date.current)
+    @study_sessions = StudySession.includes(:subject).order(studied_on: :desc, id: :desc).limit(5)
+    @week_minutes = StudySession.this_week.sum(:minutes)
     @assignment = Assignment.new
     @subject = Subject.new
     @filter = %w[all pending completed overdue week].include?(params[:filter]) ? params[:filter] : "pending"

@@ -1,0 +1,8 @@
+<section class="panel recent-sessions">
+  <div class="section-heading"><h2>Recent study sessions</h2><span class="muted">Last five sessions</span></div>
+  <% if @study_sessions.any? %>
+    <ul class="session-list"><% @study_sessions.each do |session| %>
+      <li><div><strong><%= session.subject.name %></strong><span class="muted"><%= session.studied_on.to_fs(:long) %></span><% if session.notes.present? %><p><%= session.notes %></p><% end %></div><span class="minutes"><%= session.minutes %> min</span></li>
+    <% end %></ul>
+  <% else %><div class="empty"><p class="muted">Your first focused session starts a habit worth keeping.</p></div><% end %>
+</section>

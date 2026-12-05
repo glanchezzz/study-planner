@@ -1,0 +1,12 @@
+<section class="panel form-panel study-log">
+  <h2>Log a study session</h2>
+  <% if @subjects.any? %>
+    <%= form_with model: @study_session do |f| %>
+      <%= f.label :subject_id, "Subject" %><%= f.collection_select :subject_id, @subjects, :id, :name %>
+      <%= f.label :studied_on, "Study date" %><%= f.date_field :studied_on, required: true, max: Date.current %>
+      <%= f.label :minutes, "Minutes studied" %><%= f.number_field :minutes, required: true, min: 1, max: 720, step: 1, placeholder: "e.g. 45" %>
+      <%= f.label :notes, "Session notes" %><%= f.text_area :notes, rows: 2, maxlength: 2000 %>
+      <%= f.submit "Log session", class: "button secondary" %>
+    <% end %>
+  <% else %><p class="muted">Add a subject to start logging your study time.</p><% end %>
+</section>
