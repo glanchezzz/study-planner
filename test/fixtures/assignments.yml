@@ -1,0 +1,13 @@
+upcoming:
+  subject: ruby
+  title: Build a controller
+  due_on: <%= Date.current + 2 %>
+overdue:
+  subject: javascript
+  title: Practice arrays
+  due_on: <%= Date.current - 1 %>
+completed:
+  subject: ruby
+  title: Read routing notes
+  due_on: <%= Date.current - 2 %>
+  completed_at: <%= Time.current %>
