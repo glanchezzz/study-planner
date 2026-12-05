@@ -1,9 +1,16 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Opt in to fictional trial data; repeated runs preserve existing records.
+if ENV["DEMO_DATA"] == "1"
+  ruby = Subject.find_or_create_by!(name: "Web Development")
+  databases = Subject.find_or_create_by!(name: "Databases")
+  [ [ruby, "Practice Rails validations", Date.current + 2],
+    [databases, "Sketch a library schema", Date.current + 4],
+    [ruby, "Review routing notes", Date.current - 1] ].each do |subject, title, due_on|
+    subject.assignments.find_or_create_by!(title: title) do |assignment|
+      assignment.due_on = due_on
+      assignment.notes = "Fictional demo assignment. Replace with your own coursework."
+    end
+  end
+  ruby.study_sessions.find_or_create_by!(studied_on: Date.current, notes: "Fictional demo session") do |session|
+    session.minutes = 45
+  end
+end

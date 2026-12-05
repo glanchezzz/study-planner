@@ -1,10 +1,13 @@
 class AssignmentsController < ApplicationController
+  include DashboardWorkspace
   def create
     assignment = Assignment.new(params.require(:assignment).permit(:subject_id, :title, :due_on, :notes))
     if assignment.save
       redirect_to root_path, notice: "Assignment added."
     else
-      redirect_to root_path, alert: assignment.errors.full_messages.to_sentence
+      flash.now[:alert] = assignment.errors.full_messages.to_sentence
+      prepare_workspace(assignment: assignment)
+      render "dashboard/index", status: :unprocessable_entity
     end
   end
 

@@ -1,12 +1,12 @@
 # Study Planner trial
 
-## Trial acceptance
+## Completed trial acceptance
 
-- Organize subjects and preserve assignment associations.
-- Add assignments with deadlines; mark work done or reopen it.
-- Log dated study sessions and show this week's minutes.
-- Test validation, deadline filters, completion, and weekly boundaries.
-- Document local setup and limitations; push meaningful commits.
+- [x] Organize subjects and preserve assignment associations.
+- [x] Add assignments with deadlines; mark work done or reopen it.
+- [x] Log dated study sessions and show this week's minutes.
+- [x] Test validation, deadline filters, completion, and weekly boundaries.
+- [x] Document local setup and limitations; push meaningful commits.
 
 ## Next sessions
 

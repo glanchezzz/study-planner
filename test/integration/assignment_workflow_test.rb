@@ -28,8 +28,9 @@ class AssignmentWorkflowTest < ActionDispatch::IntegrationTest
     assert_select "h3", text: "Build a controller", count: 0
   end
   test "invalid submissions show useful feedback without persisting" do
-    assert_no_difference("Assignment.count") { post assignments_path, params: { assignment: { title: "", subject_id: subjects(:ruby).id } } }
-    follow_redirect!
+    assert_no_difference("Assignment.count") { post assignments_path, params: { assignment: { title: "", subject_id: subjects(:ruby).id, notes: "Keep these notes" } } }
+    assert_response :unprocessable_entity
+    assert_select "textarea#assignment_notes", "Keep these notes"
     assert_select "[role=alert]", /Title can't be blank/
     assert_no_difference("Subject.count") { post subjects_path, params: { subject: { name: "Ruby" } } }
   end

@@ -13,7 +13,8 @@ class StudySessionWorkflowTest < ActionDispatch::IntegrationTest
     assert_no_difference("StudySession.count") do
       post study_sessions_path, params: { study_session: { subject_id: subjects(:ruby).id, studied_on: Date.current + 1, minutes: 0 } }
     end
-    follow_redirect!
+    assert_response :unprocessable_entity
+    assert_select "input#study_session_minutes[value=\"0\"]"
     assert_select "[role=alert]", /cannot be in the future/
   end
 end
